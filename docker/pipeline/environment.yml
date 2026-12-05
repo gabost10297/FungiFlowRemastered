@@ -3,13 +3,13 @@ channels:
   - conda-forge
   - bioconda
 dependencies:
-  - python=3.12
-  - blast      # identify consensus sequences against UNITE
-  - kraken2    # classify every individual read against UNITE
-  - seqkit     # inspect and filter FASTA/FASTQ files
-  - chopper    # filter reads by quality and length
-  - vsearch    # orient reads, remove chimeras, cluster OTUs
-  - itsx       # trim consensuses to ITS1-5.8S-ITS2
-  - mafft      # align sequences of the same organism, and the representatives
-  - iqtree     # build the phylogenetic tree from the aligned representatives
-  
+  - python=3.12.15
+  - blast=2.17.0      # identify consensus sequences against UNITE
+  - kraken2=2.17.2    # classify every individual read against UNITE
+  - seqkit=2.14.0     # inspect and filter FASTA/FASTQ files
+  - chopper=0.14.1    # filter reads by quality and length
+  - vsearch=2.32.0    # orient reads, remove chimeras, cluster OTUs
+  - itsx=1.1.3        # trim consensuses to ITS1-5.8S-ITS2
+  - hmmer=3.4         # profile HMM search used by ITSx
+  - mafft=7.526       # align sequences of the same organism, and the representatives
+  - iqtree=3.1.4      # build the phylogenetic tree from the aligned representatives
