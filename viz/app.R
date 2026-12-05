@@ -125,7 +125,10 @@ server <- function(input, output, session) {
   })
 
   observeEvent(input$fastq, {
-    req(input$run)
+    if (!isTruthy(input$run)) {
+      showNotification("Create or choose a run first, then add the barcodes again.", type = "error")
+      return()
+    }
     if (is_running(input$run)) {
       showNotification("This run is in progress. Stop it before adding barcodes.", type = "error")
       return()

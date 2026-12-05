@@ -265,7 +265,9 @@ needs to be built or cloned.
 2. Download the installer for your system from the
    [Releases page](https://github.com/gabost10297/FungiFlowRemastered/releases):
    `FungiFlow Setup <version>.exe` (Windows) or
-   `FungiFlow-<version>.AppImage` (Linux). There is no macOS installer,
+   `FungiFlow-<version>.AppImage` (Linux; a system without a desktop, such
+   as WSL, first needs `sudo apt install libnss3 libasound2t64 libfuse2t64`).
+   There is no macOS installer,
    because the app has not been tested there; on a Mac use the browser route
    described above.
 3. Open FungiFlow. At the first start it:
@@ -284,7 +286,7 @@ Everything is kept in one folder:
 | system | folder |
 |---|---|
 | Windows | `Documents\FungiFlow`, or `C:\Users\<name>\FungiFlow` when OneDrive syncs Documents |
-| Linux | `~/Documents/FungiFlow` |
+| Linux | `~/Documents/FungiFlow`, or `~/FungiFlow` when there is no Documents folder |
 
 It has the same layout as this repository: `runs/<name>/` with the reads and
 results, `database/`, `scripts/`, and `config.sh`, which you can edit. **File →
