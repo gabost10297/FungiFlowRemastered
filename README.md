@@ -264,9 +264,10 @@ needs to be built or cloned.
    Linux containers, so FungiFlow cannot work without it.
 2. Download the installer for your system from the
    [Releases page](https://github.com/gabost10297/FungiFlowRemastered/releases):
-   `FungiFlow Setup <version>.exe` (Windows), `FungiFlow-<version>.dmg` or
-   `FungiFlow-<version>-arm64.dmg` (Intel or Apple Silicon Mac),
-   `FungiFlow-<version>.AppImage` (Linux).
+   `FungiFlow Setup <version>.exe` (Windows) or
+   `FungiFlow-<version>.AppImage` (Linux). There is no macOS installer,
+   because the app has not been tested there; on a Mac use the browser route
+   described above.
 3. Open FungiFlow. At the first start it:
    - starts Docker Desktop if it is not running;
    - downloads the three images (about 9 GB, once per version);
@@ -276,15 +277,14 @@ needs to be built or cloned.
    (a few minutes).
 
 The installers are not signed. Windows shows "Windows protected your PC":
-choose More info, then Run anyway. On macOS, right-click the app, choose Open,
-then Open.
+choose More info, then Run anyway.
 
 Everything is kept in one folder:
 
 | system | folder |
 |---|---|
 | Windows | `Documents\FungiFlow`, or `C:\Users\<name>\FungiFlow` when OneDrive syncs Documents |
-| macOS, Linux | `~/Documents/FungiFlow` |
+| Linux | `~/Documents/FungiFlow` |
 
 It has the same layout as this repository: `runs/<name>/` with the reads and
 results, `database/`, `scripts/`, and `config.sh`, which you can edit. **File →
@@ -292,8 +292,7 @@ Open FungiFlow folder** opens it. A new app version replaces `scripts/` and
 `viz/`, but keeps `config.sh`, `database/` and `runs/`.
 
 Closing the window stops the page. A running pipeline keeps going as long as
-Docker runs; open FungiFlow again to follow it. On an Apple Silicon Mac the
-images run through emulation, so step 06 is slower.
+Docker runs; open FungiFlow again to follow it.
 
 **How it works** ([`desktop/`](desktop/), Electron)
 
@@ -307,7 +306,7 @@ images run through emulation, so step 06 is slower.
   the runner and every step take it with `--volumes-from fungiflow-data`
   (`DATA_CONTAINER` in [`run_pipeline.sh`](run_pipeline.sh) and
   [`viz/runs.R`](viz/runs.R)).
-- On Windows and macOS the containers run as root, because Docker Desktop
+- On Windows the containers run as root, because Docker Desktop
   writes files as the logged-in user anyway. On Linux they run as the user.
 - Development: `cd desktop && npm install && npm start`. Set
   `FUNGIFLOW_LOCAL_IMAGES=1` to use images built with `docker build` instead
@@ -321,7 +320,7 @@ images run through emulation, so step 06 is slower.
 3. Two GitHub Actions workflows start:
    - [`images.yml`](.github/workflows/images.yml) builds the three images and
      pushes them to GitHub Container Registry as `:1.0.1` and `:latest`;
-   - [`desktop.yml`](.github/workflows/desktop.yml) builds the Windows, macOS
+   - [`desktop.yml`](.github/workflows/desktop.yml) builds the Windows
      and Linux installers and attaches them to the release `v1.0.1`.
 4. First release only: on GitHub, open your profile → Packages, then for each
    of the three images choose Package settings → Change visibility → Public.

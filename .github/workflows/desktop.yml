@@ -1,4 +1,4 @@
-# Builds the desktop app for Windows, macOS and Linux and attaches the installers
+# Builds the desktop app for Windows and Linux and attaches the installers
 # to the GitHub release of the pushed tag (for example v1.0.0). The tag must
 # match "version" in desktop/package.json.
 name: Desktop app
@@ -12,7 +12,7 @@ permissions:
   contents: write
 
 jobs:
-  # One release first, so the three builds upload to it instead of racing to create it.
+  # One release first, so the two builds upload to it instead of racing to create it.
   release:
     if: github.ref_type == 'tag'
     runs-on: ubuntu-latest
@@ -31,7 +31,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-latest, macos-latest, ubuntu-latest]
+        os: [windows-latest, ubuntu-latest]
     runs-on: ${{ matrix.os }}
     defaults:
       run:
@@ -61,7 +61,6 @@ jobs:
           [[ "$GITHUB_REF_TYPE" == tag ]] && publish=always
           case "${{ matrix.os }}" in
             windows-*) npx electron-builder --win --x64 --publish "$publish" ;;
-            macos-*)   npx electron-builder --mac --x64 --arm64 --publish "$publish" ;;
             *)         npx electron-builder --linux --x64 --publish "$publish" ;;
           esac
 
@@ -70,6 +69,5 @@ jobs:
           name: fungiflow-${{ matrix.os }}
           path: |
             desktop/dist/*.exe
-            desktop/dist/*.dmg
             desktop/dist/*.AppImage
           if-no-files-found: ignore

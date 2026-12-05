@@ -33,7 +33,6 @@
     ],
     "win": { "target": "nsis" },
     "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true },
-    "mac": { "target": "dmg", "category": "public.app-category.education", "identity": null },
     "linux": { "target": "AppImage", "category": "Science" },
     "publish": {
       "provider": "github",
