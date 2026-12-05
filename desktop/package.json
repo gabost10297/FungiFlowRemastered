@@ -1,7 +1,7 @@
 {
   "name": "fungiflow",
   "productName": "FungiFlow",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Identify fungi in Oxford Nanopore ITS reads: upload barcodes, run the pipeline, view the results.",
   "author": "gabost10297",
   "license": "MIT",
