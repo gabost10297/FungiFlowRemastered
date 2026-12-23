@@ -52,7 +52,8 @@ seq_stats() {
              --save_regions all \
              --graphical F
         if [[ -e "$prefix.full.fasta" ]]; then
-            cp "$prefix.full.fasta" "$its"
+            cp "$prefix.full.fasta" "$its.tmp"
+            mv "$its.tmp" "$its"
         else
             : > "$its"
         fi

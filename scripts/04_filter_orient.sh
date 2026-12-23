@@ -61,14 +61,16 @@ count_reads() {
         echo "orienting..."
         # Compare each read with UNITE in both directions; reverse-complement
         # reads that match the opposite strand.
-        # (an old Illumina limit), but Nanopore reads can go higher.
         vsearch --orient "$filtered" \
                 --db "$UNITE_FASTA" \
                 --threads "$THREADS" \
                 --fastqout "$OUT_DIR/$sample.oriented.fastq" \
-                --notmatched "$OUT_DIR/$sample.unoriented.fastq" 
+                --notmatched "$OUT_DIR/$sample.unoriented.fastq"
         gzip -f "$OUT_DIR/$sample.unoriented.fastq"
-        gzip -f "$OUT_DIR/$sample.oriented.fastq"
+        # The oriented file marks the sample as done, so it gets its final name last.
+        gzip -c "$OUT_DIR/$sample.oriented.fastq" > "$oriented.tmp"
+        rm "$OUT_DIR/$sample.oriented.fastq"
+        mv "$oriented.tmp" "$oriented"
     done
 
     echo "Summary:"
